@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Plan | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="content-panel narrow-panel">
+    <p class="eyebrow">Delete plan</p>
+    <h1>{{ plan.destination }}</h1>
+    <p>Delete this travel plan?</p>
+    <form method="post" class="inline-actions">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Delete</button>
+        <a class="btn btn-light" href="{% url 'trips:plan_list' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

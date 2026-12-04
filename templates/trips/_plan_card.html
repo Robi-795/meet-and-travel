@@ -1,0 +1,29 @@
+<article
+    class="plan-card"
+    id="plan-{{ plan.id }}"
+    data-plan-card="{{ plan.id }}"
+    data-filter-card
+    data-destination="{{ plan.destination|lower }}"
+    data-budget="{{ plan.budget }}"
+    data-start-date="{{ plan.start_date|date:'Y-m-d' }}"
+    data-end-date="{{ plan.end_date|date:'Y-m-d' }}"
+>
+    <div class="plan-card-top">
+        <span class="plan-type">{{ plan.get_trip_type_display }}</span>
+        <span class="plan-budget">${{ plan.budget }}</span>
+    </div>
+    <h3>{{ plan.destination }}</h3>
+    <p class="plan-dates">{{ plan.start_date|date:"M d, Y" }} - {{ plan.end_date|date:"M d, Y" }}</p>
+    <p class="plan-description">{{ plan.description|default:"No description yet." }}</p>
+    <div class="card-actions">
+        <a class="btn btn-light btn-small" href="{% url 'trips:update' plan.pk %}">Edit</a>
+        <button
+            class="btn btn-danger btn-small"
+            type="button"
+            data-delete-plan
+            data-delete-url="{% url 'trips:delete' plan.pk %}"
+        >
+            Delete
+        </button>
+    </div>
+</article>

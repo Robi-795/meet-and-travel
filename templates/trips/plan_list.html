@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Travel Plans | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Trips</p>
+        <h1>Travel plans</h1>
+    </div>
+    <button class="btn btn-primary" type="button" data-modal-open="plan-modal">New plan</button>
+</section>
+
+<section class="stats-grid compact">
+    <article class="stat-card">
+        <span class="stat-label">Total trips</span>
+        <strong data-stat-total>{{ stats.total }}</strong>
+    </article>
+    <article class="stat-card accent">
+        <span class="stat-label">Upcoming trips</span>
+        <strong data-stat-upcoming>{{ stats.upcoming }}</strong>
+    </article>
+</section>
+
+<section class="content-panel">
+    <div class="filter-bar" data-live-filter>
+        <div class="field-group">
+            <label for="plan-filter-destination">Destination</label>
+            <input class="form-control" id="plan-filter-destination" type="search" placeholder="Search destination" data-filter-destination>
+        </div>
+        <div class="field-group">
+            <label for="plan-filter-budget">Max budget</label>
+            <input class="form-control" id="plan-filter-budget" type="number" min="0" step="0.01" placeholder="Any" data-filter-budget>
+        </div>
+        <div class="field-group">
+            <label for="plan-filter-date">Trip date</label>
+            <input class="form-control" id="plan-filter-date" type="date" data-filter-date>
+        </div>
+    </div>
+
+    <div class="plan-grid" data-plan-list>
+        {% for plan in plans %}
+            {% include "trips/_plan_card.html" %}
+        {% endfor %}
+    </div>
+
+    <div class="empty-state is-hidden" data-filter-empty>
+        <h3>No plans match those filters</h3>
+        <p>Adjust destination, budget, or date to widen the list.</p>
+    </div>
+
+    <div class="empty-state {% if plans %}is-hidden{% endif %}" data-empty-state>
+        <h3>No travel plans yet</h3>
+        <p>Create your first plan and start shaping the trip.</p>
+        <button class="btn btn-primary" type="button" data-modal-open="plan-modal">Create plan</button>
+    </div>
+</section>
+
+{% include "trips/_plan_modal.html" %}
+{% endblock %}

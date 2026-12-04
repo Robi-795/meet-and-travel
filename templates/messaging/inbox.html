@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Messages</p>
+        <h1>Trip conversations</h1>
+    </div>
+    <a class="btn btn-light" href="{% url 'matching:requests' %}">Requests</a>
+</section>
+
+<section class="content-panel">
+    <div class="thread-list">
+        {% for thread in threads %}
+            <a class="thread-card" href="{{ thread.chat_url }}">
+                <div>
+                    <span class="plan-type">{{ thread.destination }}</span>
+                    <h2>{{ thread.other_name }}</h2>
+                    <p>{{ thread.latest_message }}</p>
+                </div>
+                {% if thread.unread_count %}
+                    <strong class="notification-badge">{{ thread.unread_count }}</strong>
+                {% endif %}
+            </a>
+        {% empty %}
+            <div class="empty-state">
+                <h3>No conversations yet</h3>
+                <p>Accepted join requests unlock messaging.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

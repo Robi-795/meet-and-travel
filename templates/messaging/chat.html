@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Chat with {{ other_name }} | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">{{ join_request.travel_plan.destination }}</p>
+        <h1>Chat with {{ other_name }}</h1>
+    </div>
+    <a class="btn btn-light" href="{% url 'messaging:inbox' %}">Inbox</a>
+</section>
+
+<section
+    class="chat-panel"
+    data-chat
+    data-feed-url="{% url 'messaging:feed' join_request.id %}"
+    data-send-url="{% url 'messaging:send' join_request.id %}"
+>
+    <div class="message-list" data-message-list>
+        {% for message in messages %}
+            <article class="message-bubble {% if message.is_mine %}mine{% endif %}" data-message-id="{{ message.id }}">
+                <span>{{ message.sender }}</span>
+                <p>{{ message.body }}</p>
+                <small>{{ message.created_at }}</small>
+            </article>
+        {% empty %}
+            <div class="empty-state compact-empty" data-chat-empty>
+                <h3>No messages yet</h3>
+                <p>Start the trip conversation.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form class="chat-form" method="post" data-chat-form>
+        {% csrf_token %}
+        <input class="form-control" type="text" name="body" placeholder="Write a message" autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+</section>
+{% endblock %}

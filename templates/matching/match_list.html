@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Partner Matches | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Partner matching</p>
+        <h1>Find travelers who fit your trip.</h1>
+    </div>
+    <a class="btn btn-light" href="{% url 'trips:plan_list' %}">Your plans</a>
+</section>
+
+<section class="content-panel">
+    <div class="filter-bar" data-live-filter>
+        <div class="field-group">
+            <label for="match-filter-destination">Destination</label>
+            <input class="form-control" id="match-filter-destination" type="search" placeholder="Search destination" data-filter-destination>
+        </div>
+        <div class="field-group">
+            <label for="match-filter-budget">Max budget</label>
+            <input class="form-control" id="match-filter-budget" type="number" min="0" step="0.01" placeholder="Any" data-filter-budget>
+        </div>
+        <div class="field-group">
+            <label for="match-filter-date">Trip date</label>
+            <input class="form-control" id="match-filter-date" type="date" data-filter-date>
+        </div>
+    </div>
+
+    <div class="match-grid" data-filter-list>
+        {% for match in matches %}
+            <article
+                class="match-card"
+                data-filter-card
+                data-match-card="{{ match.id }}"
+                data-destination="{{ match.destination|lower }}"
+                data-budget="{{ match.budget }}"
+                data-start-date="{{ match.start_date }}"
+                data-end-date="{{ match.end_date }}"
+                data-score="{{ match.score }}"
+            >
+                <div class="match-card-head">
+                    <div>
+                        <p class="eyebrow">{{ match.trip_type }}</p>
+                        <h2>{{ match.destination }}</h2>
+                    </div>
+                    <div class="match-score" style="--score: {{ match.score }};">
+                        <strong>{{ match.score }}%</strong>
+                        <span>match</span>
+                    </div>
+                </div>
+
+                <p class="plan-dates">{{ match.start_date_display }} - {{ match.end_date_display }}</p>
+                <p class="plan-description">{{ match.description|default:"No description yet." }}</p>
+
+                <div class="match-meta">
+                    <span>Owner: <strong>{{ match.owner }}</strong></span>
+                    <span>Budget: <strong>${{ match.budget }}</strong></span>
+                    <span>Rating: <strong>{{ match.rating_average }}/5</strong> ({{ match.rating_count }})</span>
+                </div>
+
+                <div class="card-actions">
+                    {% if match.request_status == "accepted" and match.chat_url %}
+                        <a class="btn btn-primary btn-small" href="{{ match.chat_url }}">Open chat</a>
+                    {% elif match.request_status %}
+                        <button class="btn btn-light btn-small" type="button" disabled>
+                            {{ match.request_status|title }}
+                        </button>
+                    {% else %}
+                        <button
+                            class="btn btn-primary btn-small"
+                            type="button"
+                            data-send-request
+                            data-send-url="{{ match.send_url }}"
+                        >
+                            Request to join
+                        </button>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    <div class="empty-state {% if matches %}is-hidden{% endif %}" data-filter-empty>
+        <h3>No matches found</h3>
+        <p>Try adjusting filters or create another travel plan.</p>
+    </div>
+</section>
+{% endblock %}

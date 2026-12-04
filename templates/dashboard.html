@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-hero dashboard-hero">
+    <div>
+        <p class="eyebrow">Welcome back</p>
+        <h1>Plan your next trip with confidence.</h1>
+        <p class="hero-copy">Keep your travel ideas organized and ready for the right partner.</p>
+    </div>
+    <button class="btn btn-primary" type="button" data-modal-open="plan-modal">New plan</button>
+</section>
+
+<section class="quick-actions">
+    <a class="action-tile" href="{% url 'matching:list' %}">
+        <span>Find partners</span>
+        <strong>Match by destination, dates, interests, and budget.</strong>
+    </a>
+    <a class="action-tile" href="{% url 'matching:requests' %}">
+        <span>Manage requests</span>
+        <strong>Accept travelers and start a chat once approved.</strong>
+    </a>
+    <a class="action-tile" href="{% url 'messaging:inbox' %}">
+        <span>Open inbox</span>
+        <strong>Keep trip conversations in one clean thread list.</strong>
+    </a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span class="stat-label">Total trips</span>
+        <strong data-stat-total>{{ stats.total }}</strong>
+    </article>
+    <article class="stat-card accent">
+        <span class="stat-label">Upcoming trips</span>
+        <strong data-stat-upcoming>{{ stats.upcoming }}</strong>
+    </article>
+</section>
+
+<section class="content-panel">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Upcoming</p>
+            <h2>Your travel plans</h2>
+        </div>
+        <a class="btn btn-light" href="{% url 'trips:plan_list' %}">View all</a>
+    </div>
+
+    <div class="plan-grid" data-plan-list>
+        {% for plan in plans %}
+            {% include "trips/_plan_card.html" %}
+        {% endfor %}
+    </div>
+
+    <div class="empty-state {% if plans %}is-hidden{% endif %}" data-empty-state>
+        <h3>No travel plans yet</h3>
+        <p>Create your first plan and start shaping the trip.</p>
+        <button class="btn btn-primary" type="button" data-modal-open="plan-modal">Create plan</button>
+    </div>
+</section>
+
+{% include "trips/_plan_modal.html" %}
+{% endblock %}

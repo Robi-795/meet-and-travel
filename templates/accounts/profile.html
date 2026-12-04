@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Your profile</p>
+        <h1>Travel style and interests</h1>
+    </div>
+</section>
+
+<section class="profile-layout">
+    <aside class="profile-preview-card">
+        <img
+            src="{% if profile.profile_picture %}{{ profile.profile_picture.url }}{% else %}{% static 'img/profile-placeholder.svg' %}{% endif %}"
+            alt="{{ profile.name }}"
+            class="avatar-preview"
+            data-image-preview
+        >
+        <h2>{{ profile.name }}</h2>
+        <div class="rating-summary">
+            <span class="stars" aria-label="{{ rating.average }} out of 5 stars">★★★★★</span>
+            <strong>{{ rating.average|default:"0" }}/5</strong>
+            <span>{{ rating.count }} review{{ rating.count|pluralize }}</span>
+        </div>
+        <p>{{ profile.bio|default:"Ready for a new destination." }}</p>
+    </aside>
+
+    <form method="post" enctype="multipart/form-data" class="content-panel form-stack">
+        {% csrf_token %}
+
+        <div class="field-group">
+            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+            {{ form.name }}
+            {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field-group">
+            <label for="{{ form.profile_picture.id_for_label }}">Profile picture</label>
+            {{ form.profile_picture }}
+            {% for error in form.profile_picture.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field-group">
+            <label for="{{ form.bio.id_for_label }}">{{ form.bio.label }}</label>
+            {{ form.bio }}
+            {% for error in form.bio.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field-group">
+            <span class="label-text">Travel preferences</span>
+            {{ form.travel_preferences }}
+            {% for error in form.travel_preferences.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field-group">
+            <span class="label-text">Interests</span>
+            {{ form.interests }}
+            {% for error in form.interests.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+</section>
+{% endblock %}

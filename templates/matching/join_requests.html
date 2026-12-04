@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Join Requests | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Requests</p>
+        <h1>Approve partners and review completed trips.</h1>
+    </div>
+    <a class="btn btn-primary" href="{% url 'matching:list' %}">Find matches</a>
+</section>
+
+<section class="request-layout">
+    <div class="content-panel">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Incoming</p>
+                <h2>Requests for your trips</h2>
+            </div>
+        </div>
+
+        <div class="request-list">
+            {% for request_item in incoming_requests %}
+                <article class="request-card" data-request-card="{{ request_item.id }}">
+                    <div>
+                        <span class="status-pill {{ request_item.status }}" data-request-status>{{ request_item.get_status_display }}</span>
+                        <h3>{{ request_item.requester.profile.name }} wants to join {{ request_item.travel_plan.destination }}</h3>
+                        <p>{{ request_item.note|default:"No note included." }}</p>
+                    </div>
+                    <div class="card-actions" data-request-actions>
+                        {% if request_item.status == "pending" %}
+                            <button class="btn btn-primary btn-small" type="button" data-respond-request data-action="accepted" data-url="{% url 'matching:respond_request' request_item.id %}">Accept</button>
+                            <button class="btn btn-danger btn-small" type="button" data-respond-request data-action="rejected" data-url="{% url 'matching:respond_request' request_item.id %}">Reject</button>
+                        {% elif request_item.status == "accepted" %}
+                            <a class="btn btn-primary btn-small" href="{% url 'messaging:chat' request_item.id %}">Chat</a>
+                            {% if request_item.travel_plan.end_date <= today %}
+                                {% include "matching/_review_form.html" with request_item=request_item %}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No incoming requests</h3>
+                    <p>New partner requests will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="content-panel">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Sent</p>
+                <h2>Your requests</h2>
+            </div>
+        </div>
+
+        <div class="request-list">
+            {% for request_item in sent_requests %}
+                <article class="request-card" data-request-card="{{ request_item.id }}">
+                    <div>
+                        <span class="status-pill {{ request_item.status }}" data-request-status>{{ request_item.get_status_display }}</span>
+                        <h3>{{ request_item.travel_plan.destination }} with {{ request_item.travel_plan.user.profile.name }}</h3>
+                        <p>{{ request_item.travel_plan.start_date|date:"M d, Y" }} - {{ request_item.travel_plan.end_date|date:"M d, Y" }}</p>
+                    </div>
+                    <div class="card-actions" data-request-actions>
+                        {% if request_item.status == "accepted" %}
+                            <a class="btn btn-primary btn-small" href="{% url 'messaging:chat' request_item.id %}">Chat</a>
+                            {% if request_item.travel_plan.end_date <= today %}
+                                {% include "matching/_review_form.html" with request_item=request_item %}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No sent requests</h3>
+                    <p>Ask to join a matched trip to start here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

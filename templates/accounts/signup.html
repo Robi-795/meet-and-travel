@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up | Travel Partner Finder{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-card">
+        <p class="eyebrow">Start traveling</p>
+        <h1>Create your account</h1>
+
+        <form method="post" class="form-stack" data-validate="auth">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="field-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary btn-full" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Login</a></p>
+    </div>
+</section>
+{% endblock %}

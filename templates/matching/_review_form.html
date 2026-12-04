@@ -1,0 +1,13 @@
+<form class="review-form" method="post" action="{% url 'matching:submit_review' request_item.id %}" data-review-form>
+    {% csrf_token %}
+    <select class="form-control" name="rating" aria-label="Rating" required>
+        <option value="">Rate</option>
+        <option value="5">5 stars</option>
+        <option value="4">4 stars</option>
+        <option value="3">3 stars</option>
+        <option value="2">2 stars</option>
+        <option value="1">1 star</option>
+    </select>
+    <input class="form-control" name="comment" type="text" placeholder="Optional review">
+    <button class="btn btn-light btn-small" type="submit">Save review</button>
+</form>
